@@ -66,6 +66,17 @@ docker run -d --name campusconnect-ai -p 8081:8080 `
 - Tags: `latest` for `main`, the branch or tag name, and `sha-<commit>`.
 - This is the same non-root container used by Compose. Mount a volume at `/app/backend/data` to keep SQLite and uploads across restarts.
 
+### Deploy: Netlify (frontend) + Render (backend)
+
+Netlify serves the static PWA and proxies `/api` and `/uploads` to the backend; Render runs the Docker image.
+
+1. **Backend on Render:** Render Dashboard → New → Blueprint → connect `BDDestro/campusconnect-ai` → Apply. `render.yaml` provisions a free Docker web service and generates `SECRET_KEY`; enter an `ADMIN_PASSWORD` when prompted. Copy the service URL, e.g. `https://campusconnect-ai-abc123.onrender.com`.
+2. **Point Netlify at it:** replace `REPLACE-WITH-RENDER-URL` in `netlify.toml` with that host, then commit and push.
+3. **Frontend on Netlify:** Netlify → Add new site → Import an existing project → pick the repo. `netlify.toml` sets the publish directory to `frontend` and skips the build step. Deploy.
+4. **Email links:** in Render, set `APP_BASE_URL` to your Netlify URL (e.g. `https://campusconnect-ai.netlify.app`) and redeploy.
+
+Demo logins work immediately because `AUTO_SEED=true`. Render's free tier has no persistent disk, so SQLite and uploads reset on redeploy/restart; the demo reseeds itself. For durable data, set `DATABASE_URL` to a Supabase Postgres URL.
+
 ### Local development (without Docker)
 
 ```powershell

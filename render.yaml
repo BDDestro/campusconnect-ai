@@ -1,0 +1,29 @@
+# Render Blueprint: one Docker web service running the FastAPI backend and
+# serving the PWA. The Netlify frontend proxies /api and /uploads here.
+#
+# Deploy: Render Dashboard -> New -> Blueprint -> select this repository.
+# Render prompts for ADMIN_PASSWORD on first apply.
+services:
+  - type: web
+    name: campusconnect-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_NAME
+        value: Campus Administrator
+      - key: ADMIN_EMAIL
+        value: admin@campus.edu
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: TOKEN_MINUTES
+        value: "720"
+      - key: AUTO_SEED
+        value: "true"
+      - key: CORS_ORIGINS
+        value: "*"
