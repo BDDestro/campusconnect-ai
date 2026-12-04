@@ -318,6 +318,8 @@ svg { flex: none; }
   background: rgba(255,255,255,.05);
   border: 1px solid rgba(255,255,255,.07);
 }
+a.user-chip { text-decoration: none; color: inherit; }
+a.user-chip:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.12); }
 .user-chip .who { min-width: 0; }
 .user-chip strong { display: block; font-size: 13px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .user-chip .who span { display: block; font-size: 11px; color: #8b90ad; text-transform: capitalize; }
@@ -329,6 +331,8 @@ svg { flex: none; }
   flex: none;
 }
 .avatar.lg { width: 46px; height: 46px; font-size: 15px; }
+a.avatar { text-decoration: none; }
+a.avatar:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .sidebar .logout {
   display: flex; align-items: center; gap: 9px;
   width: 100%;
@@ -857,6 +861,31 @@ details.admin-row .details-body { padding: 14px; display: grid; gap: 10px; }
 
 .bottom-nav { display: none; }
 
+/* ---------- account ---------- */
+
+.account-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 16px;
+  align-items: start;
+}
+.account-card { padding: 24px; display: grid; gap: 16px; justify-items: start; }
+.account-id { display: grid; gap: 6px; }
+.account-id h2 { font-size: 22px; }
+.account-facts { width: 100%; margin: 0; display: grid; gap: 10px; }
+.account-facts > div {
+  display: grid; gap: 3px;
+  padding: 12px 14px;
+  background: var(--bg);
+  border-radius: 12px;
+}
+.account-facts dt { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+.account-facts dd { margin: 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.account-actions { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; }
+.account-help { padding: 24px; display: grid; gap: 10px; align-content: start; }
+.account-help h2 { font-size: 17px; }
+.account-help p { color: var(--muted); font-size: 13.5px; }
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 1100px) {
@@ -864,6 +893,7 @@ details.admin-row .details-body { padding: 14px; display: grid; gap: 10px; }
   .dash-grid, .admin-grid, .complaint-detail { grid-template-columns: minmax(0, 1fr); }
   .detail-grid { grid-template-columns: minmax(0, 1fr); }
   .detail-media { height: 300px; }
+  .account-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 960px) {

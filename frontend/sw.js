@@ -1,5 +1,5 @@
 /* CampusConnect AI service worker: network-first with an offline fallback. */
-const CACHE = "campusconnect-v4";
+const CACHE = "campusconnect-v5";
 const SHELL = [
   "/",
   "/index.html",

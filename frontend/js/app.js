@@ -314,10 +314,10 @@ function shell(content, active) {
         ${icon(admin ? "sparkles" : "plus", 17)} ${admin ? "Review matches" : "Report an item"}
       </a>
       <div class="sidebar-foot">
-        <div class="user-chip">
+        <a class="user-chip" href="#/account">
           <span class="avatar">${initials(user.name)}</span>
           <div class="who"><strong>${esc(user.name)}</strong><span>${admin ? "Administrator" : "Student"}</span></div>
-        </div>
+        </a>
         <button class="logout" type="button" data-action="logout">${icon("logout", 17)} Sign out</button>
       </div>
     </aside>
@@ -330,7 +330,7 @@ function shell(content, active) {
             ${icon("bell", 20)}
             <span class="topbar-badge" data-notif-badge${unreadCount() ? "" : " hidden"}>${unreadCount() > 99 ? "99+" : unreadCount()}</span>
           </a>
-          <span class="avatar">${initials(user.name)}</span>
+          <a class="avatar" href="#/account" aria-label="Account details" title="Account details">${initials(user.name)}</a>
         </div>
       </header>
       <main class="content">${content}</main>
@@ -1157,6 +1157,41 @@ async function notificationsPage() {
 }
 
 /* ==========================================================================
+   Account
+   ========================================================================== */
+
+function accountPage() {
+  const user = state.user;
+  const admin = isAdmin();
+  return `
+    ${pageHead("Account", "Your account", "Profile details for the signed-in session.")}
+    <div class="account-grid">
+      <section class="card account-card">
+        <span class="avatar lg">${initials(user.name)}</span>
+        <div class="account-id">
+          <h2>${esc(user.name)}</h2>
+          <span class="badge ${admin ? "matched" : "open"}">${admin ? "Administrator" : "Student"}</span>
+        </div>
+        <dl class="account-facts">
+          <div><dt>Email</dt><dd>${esc(user.email)}</dd></div>
+          <div><dt>Role</dt><dd>${admin ? "Administrator" : "Student"}</dd></div>
+          <div><dt>Account ID</dt><dd>#${user.id}</dd></div>
+        </dl>
+        <div class="account-actions">
+          <a class="btn ghost" href="${admin ? "#/admin" : "#/my-reports"}">${icon(admin ? "clipboard" : "inbox", 16)} ${admin ? "Admin dashboard" : "My reports"}</a>
+          <button class="btn danger" type="button" data-action="logout">${icon("logout", 17)} Sign out</button>
+        </div>
+      </section>
+      <section class="card account-help">
+        <h2>Session &amp; privacy</h2>
+        <p>You are signed in on this device with a 12-hour session. Signing out clears it immediately.</p>
+        <p>Your reports, complaints, and notifications stay private — other students cannot see them, and public listings never show your name or contact details.</p>
+      </section>
+    </div>
+  `;
+}
+
+/* ==========================================================================
    Routing
    ========================================================================== */
 
@@ -1170,6 +1205,7 @@ const ROUTES = [
   { pattern: /^\/complaints\/new$/, view: () => newComplaint(), nav: "complaints" },
   { pattern: /^\/complaints\/(\d+)$/, view: (params, id) => complaintDetail(id, params), nav: "complaints" },
   { pattern: /^\/notifications$/, view: () => notificationsPage(), nav: "notifications" },
+  { pattern: /^\/account$/, view: () => accountPage(), nav: "account" },
   { pattern: /^\/admin$/, view: () => adminDashboard(), nav: "admin", admin: true },
   { pattern: /^\/admin\/matches$/, view: (params) => adminMatches(params), nav: "admin-matches", admin: true },
   { pattern: /^\/admin\/complaints$/, view: (params) => adminComplaints(params), nav: "admin-complaints", admin: true },
