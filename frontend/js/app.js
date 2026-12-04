@@ -261,7 +261,7 @@ function renderAuth(mode) {
           <div class="demo-label">Try the demo</div>
           <div class="demo-btns">
             <button class="btn ghost" type="button" data-action="fill-demo" data-email="maya@campus.edu" data-password="Student123!">Student demo</button>
-            <button class="btn ghost" type="button" data-action="fill-demo" data-email="admin@campus.edu" data-password="Admin123!">Admin demo</button>
+            <button class="btn ghost" type="button" data-action="fill-demo" data-email="admin@campus.edu" data-password="CC-Demo-Admin-9x7K!">Admin demo</button>
           </div>
         </div>` : ""}
       </div>
